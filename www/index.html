@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logística Integral Perú</title>
+
+    <title>Logística Integral Perú | Gestión de Envíos</title>
 
     <style>
         * {
@@ -14,101 +15,376 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f1f5f9;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fb;
             color: #1e293b;
-        }
-
-        header {
-            background-color: #12345a;
-            color: white;
-            padding: 25px 10%;
-        }
-
-        header h1 {
-            font-size: 28px;
-        }
-
-        header p {
-            margin-top: 8px;
-            color: #dbeafe;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: 60px auto;
-            padding: 20px;
-        }
-
-        .bienvenida {
-            background-color: white;
-            padding: 45px 30px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        .bienvenida h2 {
-            color: #12345a;
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
-
-        .bienvenida p {
-            color: #64748b;
-            font-size: 16px;
             line-height: 1.6;
-            margin-bottom: 25px;
+        }
+
+        /* ENCABEZADO */
+        header {
+            background: #12345a;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 23px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* PORTADA */
+        .hero {
+            background: linear-gradient(120deg, #12345a, #1e5485);
+            color: white;
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 390px;
+        }
+
+        .hero-contenido {
+            max-width: 650px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            color: #bfdbfe;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 5vw, 45px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 span {
+            color: #93c5fd;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 16px;
+            max-width: 580px;
+            margin-bottom: 30px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .boton {
             display: inline-block;
-            background-color: #2563eb;
-            color: white;
-            padding: 14px 25px;
+            padding: 13px 23px;
             border-radius: 7px;
             text-decoration: none;
             font-weight: bold;
+            transition: 0.3s;
         }
 
-        .boton:hover {
-            background-color: #1d4ed8;
+        .boton-principal {
+            background: #3b82f6;
+            color: white;
         }
 
-        footer {
+        .boton-principal:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .boton-secundario {
+            border: 1px solid #bfdbfe;
+            color: white;
+        }
+
+        .boton-secundario:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .hero-icono {
+            font-size: 110px;
+            opacity: 0.9;
+            padding: 30px;
+        }
+
+        /* SECCION DE SERVICIOS */
+        .servicios {
+            padding: 65px 8%;
             text-align: center;
-            padding: 25px;
+        }
+
+        .servicios h2 {
+            color: #12345a;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+        }
+
+        .tarjeta .icono {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta h3 {
+            color: #12345a;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .tarjeta p {
             color: #64748b;
             font-size: 14px;
+        }
+
+        /* LLAMADO A LA ACCION */
+        .seguimiento {
+            margin: 10px 8% 65px;
+            padding: 35px;
+            background: #eaf2fc;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .seguimiento h2 {
+            color: #12345a;
+            margin-bottom: 10px;
+        }
+
+        .seguimiento p {
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        /* PIE DE PAGINA */
+        footer {
+            background: #0f2742;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 60px 6%;
+            }
+
+            .hero-contenido {
+                margin: auto;
+            }
+
+            .hero-icono {
+                display: none;
+            }
+
+            .botones {
+                justify-content: center;
+            }
+
+            .tarjetas {
+                grid-template-columns: 1fr;
+            }
+
+            .servicios {
+                padding: 45px 6%;
+            }
         }
     </style>
 </head>
 
 <body>
 
+    <!-- ENCABEZADO -->
     <header>
-        <h1>Logística Integral Perú</h1>
-        <p>Sistema de gestión y seguimiento de envíos</p>
+        <div class="logo">
+            <h1>LOGÍSTICA <span>INTEGRAL</span></h1>
+            <p>PERÚ | Gestión y seguimiento de envíos</p>
+        </div>
+
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="envios.php">Consultar envíos</a>
+        </nav>
     </header>
 
-    <main>
-        <section class="bienvenida">
-            <h2>Bienvenido a nuestro sistema</h2>
+    <!-- PORTADA PRINCIPAL -->
+    <section class="hero">
+        <div class="hero-contenido">
+
+            <span class="etiqueta">
+                Sistema de gestión logística
+            </span>
+
+            <h2>
+                Conectamos destinos,
+                <span>gestionamos tus envíos.</span>
+            </h2>
 
             <p>
-                Gestionamos y supervisamos los envíos de mercancías,
-                facilitando el seguimiento de cada operación logística
-                de manera organizada y eficiente.
+                En Logística Integral Perú facilitamos la consulta
+                y el seguimiento de las operaciones de transporte
+                de mercancías a nivel nacional, brindando información
+                organizada y accesible.
             </p>
 
-            <a href="envios.php" class="boton">
-                Consultar envíos
-            </a>
-        </section>
-    </main>
+            <div class="botones">
+                <a href="envios.php" class="boton boton-principal">
+                    Consultar envíos →
+                </a>
 
+                <a href="#servicios" class="boton boton-secundario">
+                    Conocer más
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-icono" aria-hidden="true">
+            🚚
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="servicios" id="servicios">
+
+        <h2>Nuestras funcionalidades</h2>
+
+        <p class="subtitulo">
+            Herramientas para consultar y supervisar las operaciones logísticas.
+        </p>
+
+        <div class="tarjetas">
+
+            <article class="tarjeta">
+                <div class="icono">📦</div>
+                <h3>Gestión de envíos</h3>
+                <p>
+                    Consulta la información de los envíos
+                    registrados en nuestro sistema.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="icono">📍</div>
+                <h3>Seguimiento de rutas</h3>
+                <p>
+                    Visualiza las ciudades de origen y destino
+                    de cada operación logística.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="icono">📊</div>
+                <h3>Control de estados</h3>
+                <p>
+                    Consulta el estado actual de cada envío:
+                    pendiente, en tránsito o entregado.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ACCESO A CONSULTAS -->
+    <section class="seguimiento">
+
+        <h2>¿Deseas consultar tus envíos?</h2>
+
+        <p>
+            Accede al listado de operaciones y revisa
+            la información registrada en el sistema.
+        </p>
+
+        <a href="envios.php" class="boton boton-principal">
+            Acceder a consulta de envíos →
+        </a>
+
+    </section>
+
+    <!-- PIE DE PAGINA -->
     <footer>
-        © 2026 Logística Integral Perú - Proyecto académico UTP
+        <p>
+            © 2026 <strong>Logística Integral Perú</strong>.
+            Proyecto académico UTP.
+        </p>
+        <p>Sistema de gestión y seguimiento de envíos.</p>
     </footer>
 
 </body>
