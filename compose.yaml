@@ -1,0 +1,76 @@
+
+services:
+  # =========================================
+  # SERVICIO WEB: APACHE + PHP 8.4
+  # =========================================
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: logistica-web:1.0
+    container_name: web-logistica
+
+    ports:
+      - "${WEB_PORT}:80"
+
+    volumes:
+      - ./www:/var/www/html
+
+    environment:
+      DB_HOST: mysql
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - logistica-network
+
+  # =========================================
+  # SERVICIO DE BASE DE DATOS: MYSQL 8.4
+  # =========================================
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-logistica
+
+    ports:
+      - "${MYSQL_PORT}:3306"
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    volumes:
+      - logistica-data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$${MYSQL_ROOT_PASSWORD}\" || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+    networks:
+      - logistica-network
+
+# =========================================
+# RED DEL PROYECTO
+# =========================================
+networks:
+  logistica-network:
+    name: logistica-network
+    driver: bridge
+
+# =========================================
+# VOLUMEN PERSISTENTE
+# =========================================
+volumes:
+  logistica-data:
+    name: logistica-data

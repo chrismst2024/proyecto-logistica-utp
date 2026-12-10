@@ -1,0 +1,15 @@
+
+# Variables de entorno y credenciales
+.env
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Configuración de Visual Studio Code
+.vscode/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini

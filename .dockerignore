@@ -1,0 +1,17 @@
+
+# Variables de entorno
+.env
+
+# Control de versiones
+.git/
+.gitignore
+
+# Documentación
+README.md
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Configuración del editor
+.vscode/
