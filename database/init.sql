@@ -1,6 +1,16 @@
 
-CREATE DATABASE IF NOT EXISTS logistica_db;
+-- =========================================
+-- BASE DE DATOS: LOGISTICA
+-- =========================================
+
+CREATE DATABASE IF NOT EXISTS logistica_db
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
 USE logistica_db;
+
+-- Configurar codificacion de caracteres
+SET NAMES utf8mb4;
 
 -- =========================================
 -- TABLA: ENVIOS
@@ -16,7 +26,8 @@ CREATE TABLE IF NOT EXISTS envios (
     costo DECIMAL(10,2) NOT NULL,
     estado VARCHAR(30) NOT NULL,
     fecha_envio DATE NOT NULL
-);
+) CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
 -- =========================================
 -- REGISTROS INICIALES
